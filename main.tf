@@ -8,7 +8,7 @@ data "aws_iam_users" "users" {}
 # e.g. ${aws:username} --> $${aws:username}
 data "aws_iam_policy_document" "iam_key_rotation" {
   statement {
-    sid    = "iamkeyrotation"
+    sid    = "ManageOwnAccessKey"
     effect = "Allow"
     actions = [
       "iam:DeleteAccessKey",
@@ -27,7 +27,7 @@ data "aws_iam_policy_document" "iam_key_rotation" {
 }
 
 resource "aws_iam_policy" "iam_key_rotation" {
-  name   = "iam_key_rotation"
+  name   = "ManageOwnAccessKey"
   path   = "/"
   policy = data.aws_iam_policy_document.iam_key_rotation.json
 }

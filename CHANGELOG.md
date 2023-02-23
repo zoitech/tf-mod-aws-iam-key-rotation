@@ -1,3 +1,7 @@
+## 1.1.0
+
+* Modify policy name and statement ID to "ManageOwnAccessKey"
+
 ## 1.0.0
 
 * Initial Release
