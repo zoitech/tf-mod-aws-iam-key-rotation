@@ -9,3 +9,6 @@
  
 # .tfvars files
 *.tfvars
+
+# MacOS files
+.DS_store
