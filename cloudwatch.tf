@@ -13,7 +13,7 @@ resource "aws_lambda_permission" "allow_cloudwatch" {
 resource "aws_cloudwatch_event_rule" "test-lambda" {
   name                  = "run-lambda-function"
   description           = "Schedule lambda function"
-  schedule_expression   = "rate(12 hours)"
+  schedule_expression   = "rate(1 day)"
 }
 
 resource "aws_cloudwatch_event_target" "lambda-function-target" {
