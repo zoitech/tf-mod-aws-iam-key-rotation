@@ -10,11 +10,9 @@ def lambda_handler(event, context):
 
     response = sts.get_caller_identity()
     accountID = response["Account"]
-    #print(f"Account ID: {accountID}")
     
     for response in paginator.paginate():
         for user in response["Users"]:
-            #print(f"Username: {user['UserName']}, Arn: {user['Arn']}")
             response = client.attach_user_policy(
             UserName=user['UserName'],
             PolicyArn=(f"arn:aws:iam::{accountID}:policy/ManageOwnAccessKeys")

@@ -8,7 +8,7 @@ data "archive_file" "python_lambda_package" {
   Create the lambda function
 */
 
-resource "aws_lambda_function" "test_lambda_function" {
+resource "aws_lambda_function" "iam_key_rotation_lambda" {
     function_name = "iam_key_rotation"
     
     filename      = "iam_key_rotation.zip"
