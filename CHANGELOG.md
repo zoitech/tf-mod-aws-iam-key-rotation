@@ -1,3 +1,7 @@
+## 2.0.0
+
+* Added lambda function to attach policy to users 
+
 ## 1.1.1
 
 * Modify policy name and statement ID to "ManageOwnAccessKeys"
