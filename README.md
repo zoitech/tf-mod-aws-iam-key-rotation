@@ -5,14 +5,11 @@
 ## Description
 
 This module will create an IAM policy with permissions to rotate keys for the user the policy is assigned to.
-
-The users in an AWS account are data sourced via terraform.
-
-The IAM user policy attachment resource loops through the iam users in the data source and attaches the iam key rotation policy.
+Module creates lambda function as well, which will automatically attach policy to users on scheduler base.
 
 ### Additional Information
 
-When new users are created in the AWS account, they will not automatically receive the IAM key rotation policy. The terraform pipeline when run afterwards, will pick up the newly added user(s), and attach the IAM key rotation policy for each new user.
+When new users are created in the AWS account, they will not automatically receive the IAM key rotation policy. Lambda function will be automatically triggered once a day and will attach key rotation policy to users.
 
 ### Bugs and Known Issues
 
@@ -20,7 +17,7 @@ n/a
 
 ## Authors
 
-Graham Geary
+Graham Geary, Aleksandr Gayvoronskiy
 
 ## Requirements
 
