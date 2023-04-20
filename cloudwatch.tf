@@ -10,14 +10,14 @@ resource "aws_lambda_permission" "allow_cloudwatch" {
     source_arn = aws_cloudwatch_event_rule.iam_key_rotation-lambda.arn
 }
 
-resource "aws_cloudwatch_event_rule" "iam_key_rotation-lambda" {
+resource "aws_cloudwatch_event_rule" "iam_key_rotation_lambda" {
   name                  = "run-lambda-function"
   description           = "Schedule lambda function"
   schedule_expression   = "rate(1 day)"
 }
 
-resource "aws_cloudwatch_event_target" "lambda-function-target" {
+resource "aws_cloudwatch_event_target" "lambda_function_target" {
   target_id = "lambda-function-target"
-  rule      = aws_cloudwatch_event_rule.iam_key_rotation-lambda.name
+  rule      = aws_cloudwatch_event_rule.iam_key_rotation_lambda.name
   arn       = aws_lambda_function.iam_key_rotation_lambda.arn
 }
