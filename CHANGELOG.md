@@ -1,6 +1,10 @@
+## 2.0.1
+
+* Fix type in the lambda name.
+
 ## 2.0.0
 
-* Added lambda function to attach policy to users 
+* Added lambda function to attach policy to users
 
 ## 1.1.1
 
