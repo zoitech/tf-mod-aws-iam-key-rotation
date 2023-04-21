@@ -7,7 +7,7 @@ resource "aws_lambda_permission" "allow_cloudwatch" {
     action = "lambda:InvokeFunction"
     function_name = aws_lambda_function.iam_key_rotation_lambda.function_name
     principal = "events.amazonaws.com"
-    source_arn = aws_cloudwatch_event_rule.iam_key_rotation-lambda.arn
+    source_arn = aws_cloudwatch_event_rule.iam_key_rotation_lambda.arn
 }
 
 resource "aws_cloudwatch_event_rule" "iam_key_rotation_lambda" {
