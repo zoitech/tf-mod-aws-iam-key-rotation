@@ -31,9 +31,3 @@ resource "aws_iam_policy" "iam_key_rotation" {
   path   = "/"
   policy = data.aws_iam_policy_document.iam_key_rotation.json
 }
-
-# resource "aws_iam_user_policy_attachment" "iam_key_rotation" {
-#   for_each   = data.aws_iam_users.users.names
-#   user       = each.key
-#   policy_arn = aws_iam_policy.iam_key_rotation.arn
-# }
