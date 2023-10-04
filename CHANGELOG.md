@@ -6,7 +6,6 @@ ENHANCEMENT:
 BACKWARDS INCOMPATIBILITIES / NOTES:
 * Terraform version 1.4.x
 
-
 ## 2.0.1
 
 * Fix type in the lambda name.
