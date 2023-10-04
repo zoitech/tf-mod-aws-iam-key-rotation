@@ -1,3 +1,12 @@
+## 2.1.0
+
+ENHANCEMENT:
+* Upgrade to terraform 1.4 [#1](https://git.zoi.de/generic/tf-modules/tf-mod-aws-iam-key-rotation/-/issues/1)
+
+BACKWARDS INCOMPATIBILITIES / NOTES:
+* Terraform version 1.4.x
+
+
 ## 2.0.1
 
 * Fix type in the lambda name.
