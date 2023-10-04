@@ -1,5 +1,3 @@
-<!-- BEGIN_TF_DOCS -->
-
 # tf-mod-aws-iam-key-rotation
 
 ## Description
@@ -11,6 +9,18 @@ Module creates lambda function as well, which will automatically attach policy t
 
 When new users are created in the AWS account, they will not automatically receive the IAM key rotation policy. Lambda function will be automatically triggered once a day and will attach key rotation policy to users.
 
+### To reference a tagged version
+
+Please refer to [CHANGELOG.md](CHANGELOG.md) for the latest release.
+
+```hcl
+module "iam_key_rotation" {
+  source            = "git::https://git.zoi.de/generic/tf-modules/tf-mod-aws-iam-key-rotation.git?ref=2.1.0"
+  account_alias     = "ak-project-name"
+  region            = "eu-central-1"
+}
+```
+
 ### Bugs and Known Issues
 
 n/a
@@ -19,16 +29,18 @@ n/a
 
 Graham Geary, Aleksandr Gayvoronskiy
 
+<!-- BEGIN_AUTOMATED_TF_DOCS_BLOCK -->
 ## Requirements
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.4 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
+| <a name="provider_archive"></a> [archive](#provider\_archive) | n/a |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | n/a |
 
 ## Modules
@@ -39,11 +51,16 @@ No modules.
 
 | Name | Type |
 |------|------|
+| [aws_cloudwatch_event_rule.iam_key_rotation_lambda](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
+| [aws_cloudwatch_event_target.lambda_function_target](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
 | [aws_iam_policy.iam_key_rotation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
-| [aws_iam_user_policy_attachment.iam_key_rotation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_policy_attachment) | resource |
-| [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity) | data source |
-| [aws_iam_policy_document.iam_key_rotation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
-| [aws_iam_users.users](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_users) | data source |
+| [aws_iam_policy.lambda_iam](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
+| [aws_iam_policy.lambda_logging](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
+| [aws_iam_role.lambda_role](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) | resource |
+| [aws_iam_role_policy_attachment.basic_exec](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
+| [aws_iam_role_policy_attachment.basic_logging](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
+| [aws_lambda_function.iam_key_rotation_lambda](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function) | resource |
+| [aws_lambda_permission.allow_cloudwatch](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_permission) | resource |
 
 ## Inputs
 
@@ -54,15 +71,4 @@ No inputs.
 | Name | Description |
 |------|-------------|
 | <a name="output_aws_iam_users"></a> [aws\_iam\_users](#output\_aws\_iam\_users) | n/a |
-
-## Documentation Creation
-
-This documentation is created with the tool `terraform-docs`. By default all files with the .tf-suffix are used in the given directory.
-To include additional documentation add them to the terrafrom-docs configuration file `.terraform-docs.yml`, which is located in the root directory of the module. Valid formats are markdown and hcl. Each additional documentation file has to be included as shown in the example below.
-
-    {{ include "docs/remarks.md" }}
-
-To generate the complete documentation use the option -c
-
-    terraform-docs -c .terraform-docs.yml --output-file README.md .
-<!-- END_TF_DOCS -->
+<!-- END_AUTOMATED_TF_DOCS_BLOCK -->
