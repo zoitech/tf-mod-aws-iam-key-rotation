@@ -1,3 +1,8 @@
+## 2.2.0
+
+ENHANCEMENT:
+* Upgrade lambda runtime from python 3.9 to 3.13
+
 ## 2.1.0
 
 ENHANCEMENT:
