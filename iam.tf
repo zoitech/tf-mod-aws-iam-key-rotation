@@ -3,7 +3,8 @@
 */
 
 resource "aws_iam_policy" "lambda_iam" {
-  name = "iam-key-rotation-lambda-iam"
+  count = var.enable_aws_iam_key_rotation ? 1 : 0
+  name  = "iam-key-rotation-lambda-iam"
 
   description = "IAM Key Rotation Lambda IAM policy"
   policy      = <<EOF
@@ -24,7 +25,8 @@ EOF
 }
 
 resource "aws_iam_policy" "lambda_logging" {
-  name = "iam-key-rotation-lambda-logging"
+  count = var.enable_aws_iam_key_rotation ? 1 : 0
+  name  = "iam-key-rotation-lambda-logging"
 
   description = "IAM Key Rotation Lambda Logging policy"
   policy      = <<EOF
@@ -52,7 +54,8 @@ EOF
 */
 
 resource "aws_iam_role" "lambda_role" {
-  name = "iam-key-rotation-lambda-role"
+  count = var.enable_aws_iam_key_rotation ? 1 : 0
+  name  = "iam-key-rotation-lambda-role"
 
   assume_role_policy = <<EOF
 {
@@ -77,11 +80,13 @@ EOF
 */
 
 resource "aws_iam_role_policy_attachment" "basic_exec" {
-  role       = aws_iam_role.lambda_role.name
-  policy_arn = aws_iam_policy.lambda_iam.arn
+  count      = var.enable_aws_iam_key_rotation ? 1 : 0
+  role       = aws_iam_role.lambda_role[0].name
+  policy_arn = aws_iam_policy.lambda_iam[0].arn
 }
 
 resource "aws_iam_role_policy_attachment" "basic_logging" {
-  role       = aws_iam_role.lambda_role.name
-  policy_arn = aws_iam_policy.lambda_logging.arn
+  count      = var.enable_aws_iam_key_rotation ? 1 : 0
+  role       = aws_iam_role.lambda_role[0].name
+  policy_arn = aws_iam_policy.lambda_logging[0].arn
 }

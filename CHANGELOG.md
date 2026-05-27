@@ -1,3 +1,8 @@
+## 2.3.0
+
+ENHANCEMENT:
+* Add a switch to enable/disable the module
+
 ## 2.2.0
 
 ENHANCEMENT:

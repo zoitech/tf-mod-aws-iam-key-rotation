@@ -27,6 +27,7 @@ data "aws_iam_policy_document" "iam_key_rotation" {
 }
 
 resource "aws_iam_policy" "iam_key_rotation" {
+  count  = var.enable_aws_iam_key_rotation ? 1 : 0
   name   = "ManageOwnAccessKeys"
   path   = "/"
   policy = data.aws_iam_policy_document.iam_key_rotation.json
